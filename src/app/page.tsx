@@ -1,128 +1,152 @@
+import Link from 'next/link';
+import PageShell from './ui/page-shell';
+import ProjectCard from './ui/project-card';
+import Chip from './ui/chip';
+import SocialLinks from './ui/social-links';
+import { site } from '@/content/site';
+import { getFeaturedProjects } from '@/content/projects';
+import { skillGroups } from '@/content/skills';
+import { aboutSections } from '@/content/about';
+import { current, currentUpdated } from '@/content/current';
+
+// Static class names so Tailwind can see them. Each grid matches its column
+// count to the number of items, so two sit as a balanced pair rather than
+// leaving an empty third column on a wide screen.
+const CURRENT_COLUMNS: Record<number, string> = {
+  1: 'max-w-2xl',
+  2: 'grid gap-4 sm:grid-cols-2',
+  3: 'grid gap-4 sm:grid-cols-3',
+};
+
+const FEATURED_COLUMNS: Record<number, string> = {
+  1: 'grid gap-5 sm:max-w-md',
+  2: 'grid gap-5 sm:grid-cols-2',
+  3: 'grid gap-5 sm:grid-cols-2 lg:grid-cols-3',
+};
+
 export default function HomePage() {
+  const featured = getFeaturedProjects();
+  const featuredLayout =
+    FEATURED_COLUMNS[Math.min(featured.length, 3)] ?? FEATURED_COLUMNS[3];
+  const currentLayout =
+    CURRENT_COLUMNS[Math.min(current.length, 3)] ?? CURRENT_COLUMNS[3];
+
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8 space-y-8">
-      <section className="p-6 bg-white rounded-md shadow-md">
-        <h1 className="text-2xl font-bold mb-4">About Me</h1>
-        <p className="mt-4">
-          I&apos;m an Embedded Software Engineer at EnseraDesign with a
-          background in Human Robot Interaction. My experience spans embedded
-          systems, software development, mechanical design, and early-stage
-          prototyping. I enjoy building technology that supports people in
-          practical and meaningful ways, particularly in health, wellbeing, and
-          assistive technology contexts.
-        </p>
-        <p className="mt-4">
-          I approach engineering from a human-centred perspective. I like
-          working on systems where hardware, sensing, and software come
-          together, and I&apos;m comfortable collaborating across disciplines to
-          take ideas from concept to working prototypes.
-        </p>
+    <PageShell width="wide">
+      {/* Name and links. The role sits under the name in the sidebar, so it
+          is not repeated here. */}
+      <section className="max-w-2xl">
+        <h1 className="text-4xl leading-[1.1] font-semibold tracking-tight text-ink sm:text-5xl">
+          {site.name}
+        </h1>
+        <div className="mt-5">
+          <SocialLinks size="sm" />
+        </div>
       </section>
 
-      <section className="p-6 bg-white rounded-md shadow-md">
-        <h1 className="text-2xl font-bold mb-4">Current Work and Interests</h1>
-        <p className="mt-4">
-          I currently work full-time on embedded software development at
-          EnseraDesign. Alongside this, I continue to explore assistive and
-          health-oriented technology through personal projects, often involving
-          sensors, wearable devices, and robotics prototyping.
-        </p>
-        <p className="mt-4">
-          My doctoral research at the University of Bristol focused on socially
-          assistive robotics and long-term behaviour change. In particular, I
-          designed and evaluated a Socially Assistive Robot (SAR) intervention
-          intended to support sustainable habit formation in health and fitness
-          contexts.
-        </p>
+      {/* Introduction. Edit the prose in src/content/about.ts. */}
+      {aboutSections.map((section) => (
+        <section key={section.heading} className="mt-14 max-w-2xl">
+          <h2 className="mb-4 text-xl font-semibold tracking-tight text-ink">
+            {section.heading}
+          </h2>
+          <div className="space-y-4 text-[15px] leading-relaxed text-muted">
+            {section.paragraphs.map((paragraph) => (
+              <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+            ))}
+          </div>
+        </section>
+      ))}
+
+      {/* Current work, as tiles. Edit src/content/current.ts. */}
+      {current.length > 0 ? (
+        <section className="mt-16">
+          <div className="mb-5 flex flex-wrap items-baseline gap-3">
+            <h2 className="text-xl font-semibold tracking-tight text-ink">
+              Current Work and Interests
+            </h2>
+            <span className="text-[11px] text-faint">
+              Updated {currentUpdated}
+            </span>
+          </div>
+          <div className={currentLayout}>
+            {current.map((item) => (
+              <div
+                key={item.label}
+                className="rounded-xl border border-line bg-surface p-5"
+              >
+                <h3 className="text-[14px] font-semibold text-ink">
+                  {item.label}
+                </h3>
+                <p className="mt-2 text-[14px] leading-relaxed text-muted">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {/* Selected work. */}
+      <section className="mt-20">
+        <div className="mb-6 flex items-baseline justify-between gap-4">
+          <h2 className="text-xl font-semibold tracking-tight text-ink">
+            Selected work
+          </h2>
+          <Link
+            href="/projects"
+            className="text-[13px] font-medium text-accent transition hover:text-accent-strong"
+          >
+            All projects &rarr;
+          </Link>
+        </div>
+
+        <div className={featuredLayout}>
+          {featured.map((project) => (
+            <ProjectCard key={project.slug} project={project} />
+          ))}
+        </div>
       </section>
 
-      <section className="p-6 bg-white rounded-md shadow-md">
-        <h1 className="text-2xl font-bold mb-4">Skills and Expertise</h1>
-
-        <p className="mt-4">
-          <strong>Programming Languages:</strong> Python, C/C++, Dart, SQL, R,
-          HTML/CSS/JS
-        </p>
-
-        <p className="mt-4">
-          <strong>Frameworks & Tools:</strong> Git, Docker, MQTT, Flutter, ROS
-          2, CI/CD, Firebase
-        </p>
-
-        <p className="mt-4">
-          <strong>Embedded & Hardware:</strong> ESP32 and STM32 development,
-          BLE, sensor integration, real-time systems, embedded prototyping
-        </p>
-
-        <p className="mt-4">
-          <strong>System Design & Engineering:</strong> Model-Based Systems
-          Engineering, SysML, IBM Rhapsody, DOORS
-        </p>
-
-        <p className="mt-4">
-          <strong>Design & Prototyping:</strong> CAD (SolidWorks, Fusion 360),
-          3D printing, electronics prototyping, control systems
-        </p>
+      {/* Skills. Scannable rather than prose. */}
+      <section className="mt-20">
+        <h2 className="mb-6 text-xl font-semibold tracking-tight text-ink">
+          What I work with
+        </h2>
+        <dl className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+          {skillGroups.map((group) => (
+            <div key={group.label}>
+              <dt className="mb-2.5 text-[13px] font-semibold text-ink">
+                {group.label}
+              </dt>
+              <dd className="flex flex-wrap gap-1.5">
+                {group.items.map((item) => (
+                  <Chip key={item}>{item}</Chip>
+                ))}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
-      <section className="p-6 bg-white rounded-md shadow-md">
-        <h1 className="text-2xl font-bold mb-4">Professional Highlights</h1>
-
-        <p className="mt-4">
-          <strong>PhD Research at the University of Bristol:</strong> Designed
-          and evaluated socially assistive robotic coaching interactions for
-          long-term behaviour change, with a focus on sustainable habit
-          formation in everyday life contexts.
+      {/* Collaboration call to action. */}
+      <section className="mt-20 rounded-xl border border-line bg-surface p-7">
+        <h2 className="text-xl font-semibold tracking-tight text-ink">
+          Open to collaborations
+        </h2>
+        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted">
+          I am interested in work involving assistive technology, health and
+          wellbeing tools, wearables and socially assistive robotics. If you
+          are developing something in that space, or you need a bespoke
+          assistive tool for personal use, I would like to hear about it.
         </p>
-
-        <p className="mt-4">
-          <strong>Co-founder at 3D Farms:</strong> Led the development of an
-          automated aeroponics system for controlled indoor environment
-          agriculture, spanning embedded control, sensing, and system
-          integration.
-        </p>
-
-        <p className="mt-4">
-          <strong>ADAS System Architect at Jaguar Land Rover:</strong>{" "}
-          Coordinated ADAS interfaces and data flows across multiple ECUs using
-          model-based systems engineering approaches, supporting safety and
-          traceability.
-        </p>
+        <Link
+          href={site.contactPath}
+          className="mt-5 inline-block rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-bg transition hover:bg-accent-strong"
+        >
+          Send me a message
+        </Link>
       </section>
-
-      <section className="p-6 bg-white rounded-md shadow-md">
-        <h1 className="text-2xl font-bold mb-4">Hobbies and Interests</h1>
-        <p>
-          Outside of work, I like to explore interests that blend creativity,
-          experimentation, and personal growth.
-        </p>
-        <p className="mt-4">
-          <strong>Fitness:</strong> I enjoy training and learning about how
-          people build sustainable routines, which connects closely with my
-          interest in habit formation and long-term behaviour change.
-        </p>
-        <p className="mt-4">
-          <strong>DIY and Making:</strong> I enjoy building small tools and
-          prototypes, especially projects that involve electronics, mechanical
-          design, and practical problem solving.
-        </p>
-        <p className="mt-4">
-          <strong>Photography:</strong> I enjoy photography as a creative
-          outlet, particularly when travelling or documenting everyday life.
-        </p>
-      </section>
-
-      <section className="p-6 bg-white rounded-md shadow-md">
-        <h1 className="text-2xl font-bold mb-4">Looking for Collaborations</h1>
-        <p>
-          I&apos;m open to collaborating on projects involving{" "}
-          <strong>assistive technology</strong>,{" "}
-          <strong>health and wellbeing tools</strong>,<strong>wearables</strong>
-          , or <strong>socially assistive robotics</strong>. If you are
-          developing an idea in this space, or if you need a bespoke assistive
-          tool for personal use, please feel free to get in touch.
-        </p>
-      </section>
-    </div>
+    </PageShell>
   );
 }
