@@ -1,0 +1,246 @@
+---
+title: "GUIDE: Haptic Bus Navigation for People with Dual Sensory Loss"
+date: "2026-11-01"
+dateLabel: "2026"
+summary: "A wearable system that turns live bus journey information into structured vibration patterns, for travellers who can rely on neither sight nor hearing. I designed the needs-assessment survey, led the quantitative analysis, and designed the haptic vocabulary and the study that evaluates it."
+tags: ["Assistive Technology", "Research", "Human-computer interaction"]
+tech: ["Python", "R", "Mixed methods", "Survey design", "Statistical analysis"]
+image: "/projects/guide-haptic-bus-navigation/haptic-prototype.jpg"
+status: "Paper in progress"
+featured: true
+---
+
+{/*
+  PUBLISHED. This page is live and indexed.
+
+  It describes unpublished work with several co-authors and a community
+  partner. The findings section is self-contained, so it can be shortened or
+  removed without touching the rest of the page if co-authors would prefer
+  less detail before submission.
+
+  Two details to confirm against the paper draft:
+
+    - Interview count. Your methods section still has a TODO for this, but
+      your results section says "six of the eight participants" and "two of
+      the eight participants", so eight is used here.
+    - Ethics reference. Your draft has REC REFERENCE as a placeholder, so no
+      reference number is quoted.
+*/}
+
+## The problem
+
+Dual sensory loss, the combined loss of sight and hearing, affects an
+estimated 450,000 people in the UK, a figure expected to exceed 610,000 by
+2035. Neither sense compensates for the other, and the combination is
+associated with reduced independence, social isolation and greater dependence
+on carers.
+
+Bus travel shows the problem clearly. Buses are the most used form of public
+transport in England, but the route, the stops and any change to the service
+are communicated visually or by spoken announcement. The Public Service
+Vehicles (Accessible Information) Regulations are extending audible and
+visible on-board information across Great Britain, which helps a passenger
+with one sensory impairment but does not reach someone with two.
+
+## What GUIDE is
+
+GUIDE (Guidance Using Interactive haptic DEvices) co-develops and evaluates a
+low-fidelity haptic navigation system that translates live public transport
+journey information into structured vibration patterns. The first prototype
+covers a single continuous journey between two bus stops, with no transfers.
+
+It is a feasibility and validation project rather than a product. The aim is
+to ground the haptic vocabulary in existing accessibility guidance, in
+research with deaf, blind and deaf-blind travellers, and in validation with
+the intended users, before committing to a full system.
+
+<figure>
+  <img
+    src="/projects/guide-haptic-bus-navigation/haptic-prototype.jpg"
+    alt="A smartwatch worn on a wrist showing the message 'Delivered, 15 steps', next to a phone running the pattern controller app. The app lists named vibration patterns including Four Pulses, Ramp, Peak, Wave and Bounce, each with its duration and peak intensity and a Send button, above an End Session button."
+  />
+  <figcaption>
+    The study prototype. A controller app sends named vibration patterns to a
+    wrist-worn device and logs each delivery, so patterns can be played back
+    consistently during a session.
+  </figcaption>
+</figure>
+
+## My contribution
+
+This is collaborative work with a community partner and several co-authors.
+My own contributions were:
+
+- Designing and administering the needs-assessment survey instrument, in two
+  versions, for people with dual sensory loss and for carers.
+- Leading the quantitative analysis of the survey data.
+- Developing the journey-state model and the proposed haptic vocabulary from
+  accessibility guidance and the research literature.
+- Designing the study protocol that evaluates whether the vocabulary is
+  perceivable, interpretable and learnable.
+
+## Needs assessment
+
+### Method
+
+A mixed-methods study in two phases: an online survey, followed by
+semi-structured interviews.
+
+The survey ran in two versions, 27 items for people with dual sensory loss
+and 21 for carers answering about the person they support. Both opened with a
+plain-language definition of a haptic navigation system, then covered current
+travel and its barriers, technology already in use and its gaps, and the
+acceptability of a vibration-based system. It was completed by 29 adults with
+dual sensory loss and 9 carers.
+
+Accessibility shaped how the research itself was run, not just what it asked
+about. The survey was hosted on a platform supporting screen readers,
+keyboard navigation, adjustable text size and high-contrast display, so that
+respondents using assistive technology could complete it independently.
+Questions were written in plain language with generous spacing to limit
+cognitive load, and respondents could pause, skip any question, or complete
+it with a carer's help. In the interview phase, participants who needed it
+received the questions as written text and answered in writing. That is a
+deviation from a semi-structured interview, and it was allowed deliberately,
+because the alternative was excluding the people the project exists to serve.
+
+Eight adults with dual sensory loss took part in the interviews. The study
+was approved by the University of Bristol research ethics committee.
+
+### Analysis
+
+With 29 respondents, a handful of individuals can create or hide an apparent
+pattern, so the analysis was built to make that visible rather than hide it.
+
+Closed questions were reported as counts of those who answered. The ranking
+question was summarised as a position-by-position count, with Kendall's W
+used to test whether participants agreed on an order at all. Thirteen pairs
+of questions were compared using Spearman's rank correlation, chosen from the
+study aims before any comparison was run rather than selected afterwards.
+
+Each correlation was bootstrapped: 5,000 resamples of 29 participants with
+replacement, taking the middle 95% of values as a confidence interval. An
+association was treated as clear only where the interval excluded zero. These
+comparisons describe the sample and were not used to test hypotheses.
+
+### What we found
+
+Preliminary, and under review as part of the paper.
+
+The most common reported barrier was not knowing about changes to services or
+routes, chosen by 24 of 29. Carers independently pointed at the same thing:
+8 of 9 said unexpected disruptions were when extra support was needed. Both
+groups were answering different questions and converged on the same problem,
+which is coping when a planned journey stops matching the plan.
+
+Dependence on other people was high. 26 of 29 had help on at least some
+journeys and 16 on most or all of them. The help was concentrated at the
+boundaries of the journey: 21 cited physical support getting on and off the
+bus, and 20 cited being told when to get on or off.
+
+Of the six types of journey information ranked, only delay information showed
+a clear pattern, placed last by 15 of 27. Kendall's W was 0.17, so
+participants largely disagreed on the rest of the order and only that one
+result is interpreted. A plausible reading is that a delay means waiting,
+whereas a change of route or stop means acting differently.
+
+The idea itself was well received. 21 of 29 had used vibration alerts before,
+most preferred the wrist over a phone, and 24 of 29 rated themselves likely
+to use a reliable vibration-based aid. Fewer, 19 of 29, were as confident it
+would make them more independent, which is a useful gap: willingness to try
+is not the same as expected benefit.
+
+Two associations were clear. Participants who had help on more journeys were
+more likely to find service-change information difficult, and participants
+more confident with apps more often planned journeys with a maps app.
+
+In the interviews, preferred form factor and interaction varied so widely
+that almost every participant proposed something different, including a
+haptic vest, earables, a necklace and tactile maps. The information needs
+were broadly shared; how people wanted that information delivered was not.
+That pushes customisation from a nice-to-have to a requirement, and two
+participants were not interested in haptics at all.
+
+## Designing the haptic vocabulary
+
+Vibration carries a small vocabulary of discrete messages, so the design
+problem is to find the smallest set of journey states where haptic feedback
+genuinely supports independent travel. Public transport guidance warns about
+information overload, and haptic design guidance recommends using haptics
+sparingly and consistently. If a user has to decode too many signals,
+reliability and confidence fall.
+
+The journey is therefore modelled as a sequence of decision points. A cue is
+pushed when the traveller must act, prepare to act, or regain confidence that
+the plan still holds. Routine detail, such as the number of stops remaining,
+is available on request instead.
+
+| Stage | States |
+| --- | --- |
+| Before boarding | Correct stop confirmed; intended bus approaching |
+| Boarding | Correct bus arrived, board now; journey started, still on correct service |
+| On board | Prepare to alight; alight now; journey still on track |
+| Disruption | Delay beyond a threshold; diversion or early termination; cancellation and re-plan |
+
+Cues are then graded into three layers, so that salience carries meaning:
+
+| Layer | Character | Used for |
+| --- | --- | --- |
+| Confirmation | Short, light, non-repeating | Correct stop, correct bus, route still valid, journey complete |
+| State change | Distinctive compound patterns, not emergency-like | Delay, diversion, cancellation, re-plan needed |
+| Imminent action | Salient, repeating until acknowledged | Board now, prepare to alight, alight now |
+
+The strongest patterns are reserved for genuine urgency rather than
+reassurance, which follows both platform haptic guidance and research on
+perceived urgency, where pulse rate, duration, spacing and grouping drive how
+urgent a pattern feels.
+
+### Patterns to avoid
+
+A transport cue misread as a phone notification, or as an emergency alert, is
+worse than no cue. The vocabulary therefore stays deliberately separate from:
+
+- The US Wireless Emergency Alert cadence, which is reserved for alerts.
+- UK Emergency Alert behaviour, which vibrates for around ten seconds.
+- Long, generic phone buzzes, which are uncomfortable and hard to tell apart
+  from ordinary notifications.
+- Platform haptic semantics for click, confirm, success, warning and error,
+  where safety-critical transport cues could collide with ordinary app
+  feedback.
+
+Two cues are also never delivered simultaneously or back to back, with a
+minimum quiet interval between patterns so that one state can be told from
+the next.
+
+## Evaluating the vocabulary
+
+A separate study, which I designed, tests whether the vocabulary works before
+any of it is built into a deployed system. It runs in three phases.
+
+**Perception.** Fit the device, confirm the vibration is comfortable and
+clearly detectable, and establish what the participant can actually
+discriminate: differences in intensity, one motor against another, and
+alternating against synchronous patterns. There is no point testing meaning
+if the signal cannot be told apart.
+
+**Interpretation.** Present each pattern unlabelled and in random order, and
+ask what it seems to communicate and how urgent it feels. Then present the
+bus journey scenarios and ask which pattern fits each one, and which should
+never be used for it. This tests whether the intended mapping is the one
+people reach for on their own.
+
+**Learning and recall.** Teach a fixed vocabulary of three meanings, confirm,
+prepare and act now, then test recognition in random order, recording
+confidence, which patterns get confused with each other, and how many
+repetitions were needed. Finally, walk through a simulated journey and ask
+not only what the system is saying but what the participant would do next.
+
+The protocol also covers the things that decide whether a device survives
+contact with a real bus: whether someone would act on a cue they were not
+certain about, how they would ask for a message to be repeated, and how they
+feel about a carer receiving updates while they travel.
+
+## Status
+
+A paper covering the needs assessment is in progress. The evaluation study
+described above has been designed but not yet written up.
