@@ -1,14 +1,22 @@
-import Image from "next/image";
+import type { Metadata } from 'next';
+import Image from 'next/image';
+import ProjectPage from '@/app/ui/project-page';
+import { getProjectEntry } from '@/content/projects';
 
-export default function BalancingRobotPage() {
+const slug = 'SAR-for-habit-formation';
+
+// Title, summary, tags and links all come from src/content/projects.ts.
+const project = getProjectEntry(slug)!;
+
+export const metadata: Metadata = {
+  title: project.title,
+  description: project.summary,
+};
+
+export default function SarHabitFormationPage() {
   return (
-    <div className="max-w-4xl mx-auto p-6">
-      <h1 className="text-4xl font-bold mb-2">
-        Socially Assistive Robot for Habit Formation
-      </h1>
-      <p className="text-sm text-gray-500 mb-8">2019-08-14</p>
-
-      <div className="flex justify-center my-6">
+    <ProjectPage slug={slug}>
+<div className="flex justify-center my-6">
         <Image
           src="/projects/SAR-for-habit-formation/SAR-for-habit-formation.jpg"
           width={500}
@@ -22,7 +30,7 @@ export default function BalancingRobotPage() {
         hardware.
       </p>
 
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         This project explores how social robots can support long-term behaviour
         change in health contexts. Developed during my PhD, it investigates
         whether daily interactions with a socially assistive robot (SAR) can
@@ -31,27 +39,27 @@ export default function BalancingRobotPage() {
       </p>
 
       <div className="mt-10 border-t pt-6 text-center">
-        <p className="mb-2 text-lg text-gray-700 font-semibold">
+        <p className="mb-2 text-lg text-muted font-semibold">
           Explore the Full Project
         </p>
         <a
           href="https://github.com/shabaj-ahmed/SAR_for_habit_formation"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-blue-600 underline hover:text-blue-800"
+          className="text-accent underline hover:text-accent-strong"
         >
           View the complete project on GitHub
         </a>
       </div>
 
       <h3 className="text-2xl font-semibold mb-3 mt-8">Project Overview</h3>
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         This research examines the psychological and behavioural effects of
         interacting with a SAR for three weeks and how SARs can encourage
         positive behaviour changes through habit formation, in an ecologically
         valid setting. The study is structured around:
       </p>
-      <ul className="mb-4 pl-5 list-disc marker:text-gray-500 space-y-1 pl-6">
+      <ul className="mb-4 pl-5 list-disc marker:text-faint space-y-1 pl-6">
         <li>
           A daily check-in that is based on motivational interviewing principles
           and uses decision tree driven dialogue.
@@ -67,12 +75,12 @@ export default function BalancingRobotPage() {
       </ul>
 
       <h3 className="text-2xl font-semibold mb-3 mt-8">Interaction design</h3>
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         During the three-week study, participants interact with the SAR twice
         daily. These interactions were designed to reinforce behaviour through
         repetition and reflection:
       </p>
-      <ul className="mb-4 pl-5 list-disc marker:text-gray-500 space-y-1 pl-6">
+      <ul className="mb-4 pl-5 list-disc marker:text-faint space-y-1 pl-6">
         <li>
           <strong>Morning Reminder</strong>: The robot provides a brief
           motivational prompt based on the participant&apos;s implementation
@@ -90,17 +98,17 @@ export default function BalancingRobotPage() {
       <h2 className="text-3xl font-semibold mb-4 mt-10">
         Study Design and Experimental Conditions
       </h2>
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         This study employed a three-week between-subjects design to explore the
         role of socially assistive robots (SARs) in habit formation, comparing
         two conditions: robot-assisted and screen-only. Participants chose an
         exercise-related behaviour to develop into a habit and performed it in
         response to a daily cue defined through implementation intentions.
         Participants were fully informed that the technology aimed to influence
-        their behaviour. The primary variable of interest was the SAR's presence
+        their behaviour. The primary variable of interest was the SAR&apos;s presence
         and its influence on habit formation.
       </p>
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         In this study, the robot was not there to guide a participant through
         the process of performing a behaviour, nor was it there to cue a
         behaviour. Instead, the robot was present to provide a consistent
@@ -109,10 +117,10 @@ export default function BalancingRobotPage() {
         were having a conversation with a social agent whose expressivity would
         adjust based on the responses that the participant provided.
       </p>
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         Participants were randomly assigned to one of two conditions:
       </p>
-      <ul className="mb-4 pl-5 list-disc marker:text-gray-500 space-y-1 pl-6">
+      <ul className="mb-4 pl-5 list-disc marker:text-faint space-y-1 pl-6">
         <li>
           <strong>Robot-assisted Condition:</strong> Participants interacted
           daily with the SAR for reminders and check-ins. The robot provided
@@ -129,14 +137,14 @@ export default function BalancingRobotPage() {
       </ul>
 
       <h2 className="text-3xl font-semibold mb-4 mt-10">Study Procedure</h2>
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         Figure 2 illustrates the overall study procedure. All participants
         followed the same initial steps but diverged during the study period
         into either the robot-assisted or screen-only condition before
         converging again for the post-study questionnaire and interview.
       </p>
-      <p className="mb-4 text-gray-800">The study comprised four phases:</p>
-      <ul className="mb-4 pl-5 list-disc marker:text-gray-500 space-y-1 pl-6">
+      <p className="mb-4 text-muted">The study comprised four phases:</p>
+      <ul className="mb-4 pl-5 list-disc marker:text-faint space-y-1 pl-6">
         <li>
           <strong>Study qualification:</strong> To ensure participants met the
           study requirements.
@@ -178,7 +186,7 @@ export default function BalancingRobotPage() {
       <h2 className="text-3xl font-semibold mb-4 mt-10">
         Software Architecture
       </h2>
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         This project adopts a microservice architecture, where each service is
         designed to be stateless, storing its configuration and runtime state in
         a centralised database. Inter-service communication is handled using the
@@ -199,7 +207,7 @@ export default function BalancingRobotPage() {
           className="rounded shadow-md"
         />
       </div>
-      <p className="mb-4 text-gray-800 text-sm italic text-center">
+      <p className="mb-4 text-muted text-sm italic text-center">
         Figure 3: Overview of the system architecture showing all stateless
         services and the MQTT messages exchanged between them. Each service
         communicates through specific topics to maintain a modular and loosely
@@ -209,13 +217,13 @@ export default function BalancingRobotPage() {
       <h2 className="text-3xl font-semibold mb-4 mt-10">
         Hybrid State Machine Architecture
       </h2>
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         An event-driven communication model is employed to ensure the robot
         responds dynamically to internal and external events. A centralised
         control system governs the robot&apos;s behaviour, implemented as a
         hybrid state machine that combines reactive and deliberative components:
       </p>
-      <ul className="mb-4 pl-5 list-disc marker:text-gray-500 space-y-1 pl-6">
+      <ul className="mb-4 pl-5 list-disc marker:text-faint space-y-1 pl-6">
         <li>
           <strong>Reactive layer</strong>: Uses a subsumption architecture to
           handle critical events (e.g., emergency stops) with priority-based
@@ -228,7 +236,7 @@ export default function BalancingRobotPage() {
           new events.
         </li>
       </ul>
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         This event-based architecture provides a clear separation between
         reactive and deliberative actions while ensuring near real-time
         responsiveness. Figure 4 illustrates the FSM used in the deliberative
@@ -244,7 +252,7 @@ export default function BalancingRobotPage() {
           className="rounded shadow-md"
         />
       </div>
-      <p className="mb-4 text-gray-800 text-sm italic text-center">
+      <p className="mb-4 text-muted text-sm italic text-center">
         Figure 4: Hierarchy of states within the finite state machine (FSM). The
         system transitions between two high-level states: <em>active</em> and{" "}
         <em>error</em>. From the <em>active</em> state, it can enter sub-states
@@ -255,7 +263,7 @@ export default function BalancingRobotPage() {
       <h3 className="text-2xl font-semibold mb-3 mt-8">
         Advantages of This Approach
       </h3>
-      <ul className="mb-4 pl-5 list-disc marker:text-gray-500 space-y-1 pl-6">
+      <ul className="mb-4 pl-5 list-disc marker:text-faint space-y-1 pl-6">
         <li>
           <strong>Centralised Decision Making</strong>: The state machines act
           as a central point for decision-making, ensuring that the robot&apos;s
@@ -278,11 +286,11 @@ export default function BalancingRobotPage() {
       </ul>
 
       <h3 className="text-2xl font-semibold mb-3 mt-8">Stateless Services</h3>
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         All services are stateless, and the state is stored in the centralised
         database. This ensures:
       </p>
-      <ul className="mb-4 pl-5 list-disc marker:text-gray-500 space-y-1 pl-6">
+      <ul className="mb-4 pl-5 list-disc marker:text-faint space-y-1 pl-6">
         <li>
           <strong>Resilience</strong>: Services can recover from failures
           without losing critical state.
@@ -298,11 +306,11 @@ export default function BalancingRobotPage() {
       </ul>
 
       <h3 className="text-2xl font-semibold mb-3 mt-8">Communication</h3>
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         MQTT facilitates service-to-service communication. The messaging
         patterns used in this project were:
       </p>
-      <ul className="mb-4 pl-5 list-disc marker:text-gray-500 space-y-1 pl-6">
+      <ul className="mb-4 pl-5 list-disc marker:text-faint space-y-1 pl-6">
         <li>
           <strong>Request-Response</strong>: Wait for a response before
           proceeding, e.g., service commands.
@@ -314,7 +322,7 @@ export default function BalancingRobotPage() {
       </ul>
 
       <h3 className="text-2xl font-semibold mb-3 mt-8">Communication Flow</h3>
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         Within individual services, a custom event dispatcher facilitates
         decoupled communication between the business logic and communication
         scripts. This dispatcher maintains a dictionary of event handlers keyed
@@ -325,12 +333,12 @@ export default function BalancingRobotPage() {
         from the messaging layer, providing flexibility to modify the underlying
         message broker with minimal code refactoring.
       </p>
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         Additionally, Python event queues were used to communicate between state
         machines. These queues were used to request state transitions. The
         communication flow is as follows:
       </p>
-      <ul className="mb-4 pl-5 list-disc marker:text-gray-500 space-y-1 pl-6">
+      <ul className="mb-4 pl-5 list-disc marker:text-faint space-y-1 pl-6">
         <li>
           The FSM subscribes to two event queues: one from the subsumption state
           machine (SS), which publishes priority-based reactive commands, and
@@ -348,7 +356,7 @@ export default function BalancingRobotPage() {
           commands to the BT.
         </li>
       </ul>
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         An illustration of this communication hierarchy and flow between the
         state machine layers is depicted in Figure 5.
       </p>
@@ -361,7 +369,7 @@ export default function BalancingRobotPage() {
           className="rounded shadow-md"
         />
       </div>
-      <p className="mb-4 text-gray-800 text-sm italic text-center">
+      <p className="mb-4 text-muted text-sm italic text-center">
         Figure 5: Illustration of the communication flow between the subsumption
         state machine (SS), finite state machine (FSM), and behaviour tree (BT).
         The FSM subscribes to queues from both SS and BT and manages state
@@ -370,7 +378,7 @@ export default function BalancingRobotPage() {
       </p>
 
       <h2 className="text-3xl font-semibold mb-4 mt-10">User Interface</h2>
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         A screen-based user interface was included to increase transparency
         around the data being collected (DR9) and to provide participants with
         an additional modality for interacting with the robot beyond voice
@@ -384,7 +392,7 @@ export default function BalancingRobotPage() {
       </p>
 
       <h3 className="text-2xl font-semibold mb-3 mt-8">Home</h3>
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         Displays the participant&apos;s implementation intention, along with the
         time of the next scheduled reminder and the number of days remaining in
         the study (Figure 6.A). To access other screens, participants could
@@ -412,7 +420,7 @@ export default function BalancingRobotPage() {
       </p>
 
       <h3 className="text-2xl font-semibold mb-3 mt-8">Check-In</h3>
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         To start a check-in, a user must first navigate to the check-in page. A
         green “Start Check-In” button initiated the dialogue (Figure 7.A). The
         check-in interface resembled a messaging application, displaying both
@@ -445,7 +453,7 @@ export default function BalancingRobotPage() {
       </p>
 
       <h3 className="text-2xl font-semibold mb-3 mt-8">History</h3>
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         The history page allowed participants to view their check-in activity
         over time. This screen displays the days on which the participant had
         completed a check-in, providing an overview of adherence to the
@@ -493,7 +501,7 @@ export default function BalancingRobotPage() {
       </p>
 
       <h3 className="text-2xl font-semibold mb-3 mt-8">Error Handling</h3>
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         Given the long-term nature of the study, robust error management was
         essential. In the event of a fatal error, an error screen was displayed
         to inform the participant of the issue. This screen included a
@@ -514,7 +522,7 @@ export default function BalancingRobotPage() {
       </p>
 
       <h2 className="text-3xl font-semibold mb-4 mt-10">User Requirements</h2>
-      <ul className="mb-4 pl-5 list-disc marker:text-gray-500 space-y-1 pl-6">
+      <ul className="mb-4 pl-5 list-disc marker:text-faint space-y-1 pl-6">
         <li>
           <strong>Adaptive coaching strategy</strong>: Dynamic coaching based on
           ongoing analysis of feedback.
@@ -554,8 +562,8 @@ export default function BalancingRobotPage() {
       </ul>
 
       <h2 className="text-3xl font-semibold mb-4 mt-10">Hardware Selection</h2>
-      <p className="mb-4 text-gray-800">
-        To support autonomous, real-world deployment in participants' homes, the
+      <p className="mb-4 text-muted">
+        To support autonomous, real-world deployment in participants&apos; homes, the
         system was built using off-the-shelf components for reliable performance
         and consistent operation over a 21-day study period. The setup consisted
         of the following six main components: a Vector 2.0 robot, a Raspberry Pi
@@ -579,45 +587,45 @@ export default function BalancingRobotPage() {
         touchscreen (via the DSI connector), an external USB microphone, an
         external USB speaker, Vector Robot and a portable 4G Wi-Fi router, which
         established a local network for communicating with the Vector robot. All
-        peripherals were powered via the Raspberry Pi's USB ports, and the
+        peripherals were powered via the Raspberry Pi&apos;s USB ports, and the
         system operated from a single USB-C 5A power supply.
       </p>
 
       <h2 className="text-3xl font-semibold mb-4 mt-10">Conclusion</h2>
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         This project explored how a socially assistive robot (SAR) could support healthy habit formation through daily interactions in a real-world, in-home setting. Over a three-week period, participants engaged with either a robot-assisted or screen-only system designed to promote physical activity via structured reminders and self-reflective check-ins.
       </p>
-      <p className="mb-4 text-gray-800">
-        The findings revealed that <strong>embodiment matters</strong>: participants in the robot-assisted condition reported stronger emotional engagement, greater perceived companionship, and a heightened sense of accountability. These relational effects translated into improved motivation and enjoyment compared to the screen-only group. However, both systems helped users reflect on their behaviours — highlighting the potential of structured, conversational coaching, even without embodiment.
+      <p className="mb-4 text-muted">
+        The findings revealed that <strong>embodiment matters</strong>: participants in the robot-assisted condition reported stronger emotional engagement, greater perceived companionship, and a heightened sense of accountability. These relational effects translated into improved motivation and enjoyment compared to the screen-only group. However, both systems helped users reflect on their behaviours, which highlights the potential of structured, conversational coaching even without embodiment.
       </p>
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         At the same time, the study identified critical limitations. Technical issues like voice recognition errors and system instability negatively impacted user trust and long-term engagement. Participants also expressed a desire for more adaptive, personalised dialogue and greater flexibility in how reminders were delivered.
       </p>
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         In response, this project contributed <strong>three new design requirements</strong> to guide future development:
       </p>
-      <ul className="mb-4 pl-5 list-disc marker:text-gray-500 space-y-1 pl-6">
+      <ul className="mb-4 pl-5 list-disc marker:text-faint space-y-1 pl-6">
         <li><strong>Conversational memory</strong> to support more adaptive, human-like interactions.</li>
         <li><strong>Context-aware reminder systems</strong> that can operate across platforms.</li>
         <li><strong>Robust error recovery mechanisms</strong> to maintain user trust during long-term use.</li>
       </ul>
-      <p className="mb-4 text-gray-800">
-        Overall, this research demonstrates the promise of SARs in promoting healthy behaviour change — but also underscores the need for reliable systems and thoughtful interaction design. By combining embodiment with adaptive, user-centred features, future socially assistive robots can become powerful allies in supporting long-term health and well-being.
+      <p className="mb-4 text-muted">
+        Overall, this research demonstrates the promise of SARs in promoting healthy behaviour change, but also underscores the need for reliable systems and thoughtful interaction design. By combining embodiment with adaptive, user-centred features, future socially assistive robots can become powerful allies in supporting long-term health and well-being.
       </p>
 
       <div className="mt-10 border-t pt-6 text-center">
-        <p className="mb-2 text-lg text-gray-700 font-semibold">
+        <p className="mb-2 text-lg text-muted font-semibold">
           Explore the Full Project
         </p>
         <a
           href="https://github.com/shabaj-ahmed/SAR_for_habit_formation"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-blue-600 underline hover:text-blue-800"
+          className="text-accent underline hover:text-accent-strong"
         >
           View the complete project on GitHub
         </a>
       </div>
-    </div>
+    </ProjectPage>
   );
 }

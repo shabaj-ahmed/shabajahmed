@@ -1,12 +1,22 @@
-import Image from 'next/image'
+import type { Metadata } from 'next';
+import Image from 'next/image';
+import ProjectPage from '@/app/ui/project-page';
+import { getProjectEntry } from '@/content/projects';
+
+const slug = 'balancing-robot';
+
+// Title, summary, tags and links all come from src/content/projects.ts.
+const project = getProjectEntry(slug)!;
+
+export const metadata: Metadata = {
+  title: project.title,
+  description: project.summary,
+};
 
 export default function BalancingRobotPage() {
   return (
-    <div className="max-w-4xl mx-auto p-6">
-      <h1 className="text-4xl font-bold mb-2">Two Wheel Self-Balancing Robot</h1>
-      <p className="text-sm text-gray-500 mb-8">2019-08-14</p>
-
-      <div className="flex justify-center my-6">
+    <ProjectPage slug={slug}>
+<div className="flex justify-center my-6">
         <Image
           src="/projects/two_wheel_balancing_robot.jpg"
           width={500}
@@ -16,7 +26,7 @@ export default function BalancingRobotPage() {
         />
       </div>
       
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         This instructable will go through the design and build process for a self-balancing robot.
         <br/>
         As a note, I just want to say that self-balancing robots are not a new concept and they have been built and documented by others. I want to use this opportunity to share with you my interpretation of this robot.
@@ -25,31 +35,31 @@ export default function BalancingRobotPage() {
       <h3 className="text-2xl font-semibold mb-3 mt-8">
         What is a self-balancing robot?
       </h3>
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         A self-balancing robot is a system that uses inertial measurement data, gathered from an onboard sensor, to continuously adjust its position to keep upright.
       </p>
 
       <h3 className="text-2xl font-semibold mb-3 mt-8">
         How does it work?
       </h3>
-      <p className="mb-4 text-gray-800">
-        A simple analogy to consider is an inverted pendulum, where the centre of mass is above the pivot point. However, in our case, we are restricting the pendulum to one degree of freedom by having one axis of rotation—the axis of the two wheels.
+      <p className="mb-4 text-muted">
+        A simple analogy to consider is an inverted pendulum, where the centre of mass is above the pivot point. However, in our case, we are restricting the pendulum to one degree of freedom by having one axis of rotation, the axis of the two wheels.
       </p>
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         Since any disturbance will cause the robot to fall, we need a method of actively keeping it balanced. This is where our closed-loop algorithm (PID controller) comes into play. Knowing which direction our robot is falling, we can adjust the direction of rotation of our motors to keep the system balanced.
       </p>
 
       <h3 className="text-2xl font-semibold mb-3 mt-8">
         How does the closed-loop algorithm work?
       </h3>
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         The basic principle is: if the robot is falling forward, it will compensate by moving forward to catch itself; if falling backward, it will move backward.
       </p>
 
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         So, we need to do two things:
       </p>
-      <ol className="mb-4 pl-5 list-decimal marker:text-gray-500 space-y-1 pl-6">
+      <ol className="mb-4 pl-5 list-decimal marker:text-faint space-y-1 pl-6">
         <li className="ml-0">
           Calculate the angle of inclination (Roll).
         </li>
@@ -61,10 +71,10 @@ export default function BalancingRobotPage() {
       <h3 className="text-2xl font-semibold mb-3 mt-8">
         How will we measure the angle of inclination?
       </h3>
-      <p className="mb-4 text-gray-800">
-        We'll use an <strong>Inertial Measurement Unit (IMU)</strong>, specifically the <strong>MPU-6050</strong>, which includes:
+      <p className="mb-4 text-muted">
+        We&apos;ll use an <strong>Inertial Measurement Unit (IMU)</strong>, specifically the <strong>MPU-6050</strong>, which includes:
       </p>
-      <ul className="mb-4 pl-5 list-disc marker:text-gray-500 space-y-1 pl-6">
+      <ul className="mb-4 pl-5 list-disc marker:text-faint space-y-1 pl-6">
         <li className="ml-0">
           <strong>Accelerometer</strong>: measures proper acceleration.
         </li>
@@ -73,10 +83,10 @@ export default function BalancingRobotPage() {
         </li>
       </ul>
 
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         <strong>Sensor drawbacks:</strong>
       </p>
-      <ul className="mb-4 pl-5 list-disc marker:text-gray-500 space-y-1 pl-6">
+      <ul className="mb-4 pl-5 list-disc marker:text-faint space-y-1 pl-6">
         <li className="ml-0">
           The <strong>accelerometer</strong> is noisy but consistent over time.
         </li>
@@ -85,17 +95,17 @@ export default function BalancingRobotPage() {
         </li>
       </ul>
 
-      <p className="mb-4 text-gray-800">
-        For this instructable, we&apos;ll use the onboard <strong>Digital Motion Processing (DMP)</strong> of the MPU-6050. Others may use a complementary filter—either works.
+      <p className="mb-4 text-muted">
+        For this instructable, we&apos;ll use the onboard <strong>Digital Motion Processing (DMP)</strong> of the MPU-6050. Others may use a complementary filter, which works just as well.
       </p>
 
       <h3 className="text-2xl font-semibold mb-3 mt-8">
       Supplies
       </h3>
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
        <strong>Parts:</strong>
       </p>
-      <ul className="mb-4 pl-5 list-disc marker:text-gray-500 space-y-1 pl-6">
+      <ul className="mb-4 pl-5 list-disc marker:text-faint space-y-1 pl-6">
         <li className="ml-0">
           Arduino Pro Mini 3.3V 8MHz (ATmega328)
         </li>
@@ -131,12 +141,12 @@ export default function BalancingRobotPage() {
         </li>
       </ul>
 
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
       <strong>
         Tools:
       </strong>
       </p>
-      <ul className="mb-4 pl-5 list-disc marker:text-gray-500 space-y-1 pl-6">
+      <ul className="mb-4 pl-5 list-disc marker:text-faint space-y-1 pl-6">
         <li className="ml-0">
           Soldering Iron &amp; Solder
         </li>
@@ -154,10 +164,10 @@ export default function BalancingRobotPage() {
       <h2 className="text-3xl font-semibold mb-4 mt-10">
         Step 1: Construction
       </h2>
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         I 3D printed the chassis and used standoffs to assemble the robot, which consists of <strong>4 layers</strong>:
       </p>
-      <ol className="mb-4 pl-5 list-decimal marker:text-gray-500 space-y-1 pl-6">
+      <ol className="mb-4 pl-5 list-decimal marker:text-faint space-y-1 pl-6">
         <li className="ml-0">
           <strong>
           Bottom Layer
@@ -178,24 +188,24 @@ export default function BalancingRobotPage() {
         </li>
         <li className="ml-0">
           <strong>
-          Top ("Bumper") Layer
+          Top (&quot;Bumper&quot;) Layer
           </strong>
           : Holds battery, buck converter, and switch.
         </li>
       </ol>
 
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         <strong>Design Principle</strong>: Keep everything modular for easy replacement and reusability.
       </p>
 
-      <p className="mb-4 text-gray-800">
-        Download the STL files and code from <a className="text-blue-600 underline" href="https://github.com/shabaj-ahmed/Self_Balaning_Robot_Code/tree/master">GitHub</a>.
+      <p className="mb-4 text-muted">
+        Download the STL files and code from <a className="text-accent underline" href="https://github.com/shabaj-ahmed/Self_Balaning_Robot_Code/tree/master">GitHub</a>.
       </p>
 
       <h2 className="text-3xl font-semibold mb-4 mt-10">
         Step 2: Wiring
       </h2>
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         I soldered female headers to the perf-board to match the Arduino. Then I soldered male headers for I/O access. Components were mounted to the 3D printed frame and connected via jumper wires.
       </p>
 
@@ -212,10 +222,10 @@ export default function BalancingRobotPage() {
       <h2 className="text-3xl font-semibold mb-4 mt-10">
         Step 3: Control Theory
       </h2>
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         To balance the robot, we use a <strong>PID controller</strong>:
       </p>
-      <ul className="mb-4 pl-5 list-disc marker:text-gray-500 space-y-1 pl-6">
+      <ul className="mb-4 pl-5 list-disc marker:text-faint space-y-1 pl-6">
         <li className="ml-0">
           <strong>Proportional (P)</strong>: Output is proportional to error.
         </li>
@@ -227,16 +237,16 @@ export default function BalancingRobotPage() {
         </li>
       </ul>
 
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         <strong>Algorithm Summary</strong>:
       </p>
-      <ol className="mb-4 pl-5 list-decimal marker:text-gray-500 space-y-1 pl-6">
+      <ol className="mb-4 pl-5 list-decimal marker:text-faint space-y-1 pl-6">
         <li className="ml-0">
           Calculate angle of inclination (error).
         </li>
         <li className="ml-0">
           Compute control signal:
-          <code className="text-gray-800">
+          <code className="text-muted">
           P + I + D
           </code>
           .
@@ -257,8 +267,8 @@ export default function BalancingRobotPage() {
       <h3 className="text-2xl font-semibold mb-3 mt-8">
         MPU6050 Library
       </h3>
-      <p className="mb-4 text-gray-800">
-        <a className="text-blue-600 underline" href="https://github.com/jrowberg/i2cdevlib/tree/master/Arduino/MPU6050">
+      <p className="mb-4 text-muted">
+        <a className="text-accent underline" href="https://github.com/jrowberg/i2cdevlib/tree/master/Arduino/MPU6050">
           MPU6050 GitHub Library
         </a>
       </p>
@@ -266,28 +276,28 @@ export default function BalancingRobotPage() {
       <h3 className="text-2xl font-semibold mb-3 mt-8">
         Calibrating Offsets
       </h3>
-      <p className="mb-4 text-gray-800">
-        Use this <a className="text-blue-600 underline" href="https://www.i2cdevlib.com/forums/topic/96-arduino-mpu6050-dmp-example-imu-data/"> calibration script </a> by Luis Rodenas to calculate and set offset values in <code className="text-gray-800">setup()</code>.
+      <p className="mb-4 text-muted">
+        Use this <a className="text-accent underline" href="https://www.i2cdevlib.com/forums/topic/96-arduino-mpu6050-dmp-example-imu-data/"> calibration script </a> by Luis Rodenas to calculate and set offset values in <code className="text-muted">setup()</code>.
       </p>
 
       <h3 className="text-2xl font-semibold mb-3 mt-8">
         Digital Motion Processor (DMP)
       </h3>
-      <ul className="mb-4 pl-5 list-disc marker:text-gray-500 space-y-1 pl-6">
+      <ul className="mb-4 pl-5 list-disc marker:text-faint space-y-1 pl-6">
         <li className="ml-0">
-          <p className="mb-4 text-gray-800">
+          <p className="mb-4 text-muted">
             <strong>What is DMP?</strong>
             <br/>
             An onboard processor that fuses motion data from the gyroscope and accelerometer.
           </p>
         </li>
         <li className="ml-0">
-          <p className="mb-4 text-gray-800">
+          <p className="mb-4 text-muted">
             <strong>How to use DMP?</strong>
             <br/>
             Use the example sketch:
             <br/>
-            <code className="text-gray-800">File → Examples → MPU6050 → MPU6050_DMP6</code>
+            <code className="text-muted">File → Examples → MPU6050 → MPU6050_DMP6</code>
           </p>
         </li>
       </ul>
@@ -295,34 +305,34 @@ export default function BalancingRobotPage() {
       <h2 className="text-3xl font-semibold mb-4 mt-10">
         Step 5: Coding
       </h2>
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         I used <strong>Arduino IDE</strong> and <strong>FTDI adapter</strong> to program the Arduino Pro Mini.
       </p>
-      <p className="mb-4 text-gray-800">
-        Base code: <code className="text-gray-800">MPU6050_DMP6</code> example sketch
+      <p className="mb-4 text-muted">
+        Base code: <code className="text-muted">MPU6050_DMP6</code> example sketch
         <br/>
-        Additions: <code className="text-gray-800">PID()</code> and <code className="text-gray-800">MotorDriver()</code> functions
+        Additions: <code className="text-muted">PID()</code> and <code className="text-muted">MotorDriver()</code> functions
       </p>
 
       <h3 className="text-2xl font-semibold mb-3 mt-8">
         Required Libraries:
       </h3>
-      <ul className="mb-4 pl-5 list-disc marker:text-gray-500 space-y-1 pl-6">
+      <ul className="mb-4 pl-5 list-disc marker:text-faint space-y-1 pl-6">
         <li className="ml-0">
-          <code className="text-gray-800">Wire.h</code>
+          <code className="text-muted">Wire.h</code>
         </li>
         <li className="ml-0">
-          <code className="text-gray-800">MPU6050</code>
+          <code className="text-muted">MPU6050</code>
         </li>
         <li className="ml-0">
-          <code className="text-gray-800">I2Cdev.h</code>
+          <code className="text-muted">I2Cdev.h</code>
         </li>
       </ul>
 
       <h3 className="text-2xl font-semibold mb-3 mt-8">
         Pseudo Code
       </h3>
-<pre className="bg-gray-100 text-sm p-4 rounded mb-6 overflow-auto whitespace-pre-wrap text-gray-800">
+<pre className="bg-raised text-sm p-4 rounded mb-6 overflow-auto whitespace-pre-wrap text-muted">
 {`// Include Libraries
 #include <Wire.h>
 #include <I2Cdev.h>
@@ -350,11 +360,11 @@ void loop() {
 }`}
 </pre>
 
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         The full source code is available on
         <a
           href="https://github.com/shabaj-ahmed/Self_Balaning_Robot_Code/blob/master/Self_Balaning_Robot_Code.ino"
-          className="text-blue-600 underline"
+          className="text-accent underline"
         >
           GitHub
         </a>
@@ -363,7 +373,7 @@ void loop() {
       <h2 className="text-3xl font-semibold mb-4 mt-10">
         Step 6: PID Tuning Procedure
       </h2>
-      <ol className="mb-4 pl-5 list-decimal marker:text-gray-500 space-y-1 pl-6">
+      <ol className="mb-4 pl-5 list-decimal marker:text-faint space-y-1 pl-6">
         <li className="ml-0">
           Set <strong>I</strong> and <strong>D</strong> to 0.
         </li>
@@ -378,21 +388,21 @@ void loop() {
         </li>
       </ol>
 
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         If tuning fails, start over with a new <strong>P</strong> value. Each system may need vastly different PID values.
       </p>
 
       <h2 className="text-3xl font-semibold mb-4 mt-10">
         Step 7: Conclusion
       </h2>
-      <p className="mb-4 text-gray-800">
+      <p className="mb-4 text-muted">
         The motors were <strong>too slow</strong> to respond to disturbances, and the system lacked <strong>inertia</strong>. As a result, the robot would lean and roll instead of balancing. The <strong>3D printed wheels</strong> lacked traction and would slip.
       </p>
 
       <h3 className="text-2xl font-semibold mb-3 mt-8">
         Suggestions for Improvement:
       </h3>
-      <ul className="mb-4 pl-5 list-disc marker:text-gray-500 space-y-1 pl-6">
+      <ul className="mb-4 pl-5 list-disc marker:text-faint space-y-1 pl-6">
         <li className="ml-0">
           Use <strong>aster, higher-torque motors</strong>
         </li>
@@ -403,6 +413,6 @@ void loop() {
           Replace 3D-printed wheels with <strong>rubber ones</strong>for better traction
         </li>
       </ul>
-    </div>
+    </ProjectPage>
   );
 }
