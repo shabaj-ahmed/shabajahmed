@@ -1,26 +1,176 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
+/* ---------------------------------------------------------------------------
+   Design tokens.
+
+   Every colour on the site comes from here, so the whole palette can be
+   retuned in one place. Named by role (surface, muted, accent) rather than by
+   hue, so swapping the accent colour does not mean renaming classes.
+
+   The palette is a deep blue-grey rather than pure black: pure black against
+   light text causes halation and is harder to read for long stretches.
+--------------------------------------------------------------------------- */
+
+@theme {
+  /* Backgrounds, from furthest back to closest. */
+  --color-bg: #0a0f1a;
+  --color-surface: #111827;
+  --color-raised: #172033;
+
+  /* Hairlines and dividers. */
+  --color-line: #1f2b41;
+  --color-line-strong: #2c3a55;
+
+  /* Text. All three pass WCAG AA (4.5:1) on bg, surface and raised. */
+  --color-ink: #e8eef9;
+  --color-muted: #9aabc4;
+  --color-faint: #7f92ad;
+
+  /* Accent. */
+  --color-accent: #8ba4f9;
+  --color-accent-strong: #aabdff;
+  --color-accent-dim: #2a3557;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Let the browser render form controls and scrollbars dark. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-bg);
 }
 
 body {
-  background: #ededed;
-  color: #171717;
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Visible keyboard focus everywhere, without showing a ring on mouse click. */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ---------------------------------------------------------------------------
+   Long-form project write-ups.
+
+   The project pages are hand-written prose. `.prose-dark` sets the typography
+   for them so individual paragraphs do not each need colour classes.
+--------------------------------------------------------------------------- */
+
+.prose-dark {
+  color: var(--color-muted);
+  line-height: 1.75;
+}
+
+.prose-dark h1,
+.prose-dark h2,
+.prose-dark h3,
+.prose-dark h4 {
+  color: var(--color-ink);
+  letter-spacing: -0.015em;
+}
+
+.prose-dark strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.prose-dark a {
+  color: var(--color-accent);
+  text-underline-offset: 3px;
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+}
+
+.prose-dark a:hover {
+  color: var(--color-accent-strong);
+  text-decoration-color: currentColor;
+}
+
+.prose-dark code {
+  background-color: var(--color-raised);
+  color: var(--color-accent-strong);
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+  font-size: 0.9em;
+}
+
+.prose-dark pre {
+  background-color: #0d1424;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+.prose-dark pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--color-muted);
+}
+
+.prose-dark table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.prose-dark th {
+  color: var(--color-ink);
+  text-align: left;
+  font-weight: 600;
+}
+
+.prose-dark th,
+.prose-dark td {
+  border: 1px solid var(--color-line);
+  padding: 0.5rem 0.75rem;
+}
+
+.prose-dark blockquote {
+  border-left: 3px solid var(--color-accent-dim);
+  padding-left: 1rem;
+  font-style: italic;
+}
+
+/* Figures.
+   Markdown wraps a caption in a paragraph, which would otherwise inherit the
+   paragraph bottom margin and leave a gap under the caption. Tall portrait
+   images are capped and centred so a 3:4 photo does not dominate the page at
+   full content width. */
+
+.prose-dark figcaption p {
+  margin: 0;
+}
+
+.prose-dark figure img {
+  max-height: 32rem;
+  width: auto;
+  margin-inline: auto;
+}
+
+/* Wide tables and code blocks should scroll, not stretch the page. */
+.prose-dark > .overflow-x-auto {
+  overflow-x: auto;
 }
