@@ -1,0 +1,73 @@
+---
+title: "Template: delete or rewrite this"
+date: "2026-09-24"
+kind: "Book review"
+summary: "A worked example showing the frontmatter fields and how the body renders. Marked as a draft, so it is not listed anywhere on the site."
+draft: true
+---
+
+{/*
+  HOW ARTICLES WORK
+
+  Drop a .mdx file in src/content/articles/ and it becomes an article. There
+  is nothing else to edit. No registry, no list to update.
+
+  Frontmatter fields (the block between --- above):
+
+    title    required
+    date     required, YYYY-MM-DD. Sorts the list, newest first
+    summary  required. Shown on the listing and used as the page description
+    kind     optional. "Essay", "Book review" or "Note". Defaults to "Essay"
+    draft    optional. true keeps it off the listing and out of search
+
+  While `draft: true` the piece still renders at its own URL, so you can read
+  it in place before committing to it. Delete the line to publish.
+
+  The Articles tab only appears in the navigation once at least one
+  non-draft article exists.
+
+  KEEP AT LEAST ONE FILE IN THIS FOLDER. A static export cannot build the
+  /articles/[slug] route if the folder is empty, so the build will fail.
+  Rewrite this file rather than deleting it, until you have a real article.
+*/}
+
+## Markdown works as you'd expect
+
+Write plain markdown: **bold**, *italic*, [links](https://example.com), and
+`inline code`.
+
+- Bullet lists
+- Work fine
+
+1. So do
+2. Numbered lists
+
+> Block quotes are styled too.
+
+### Code blocks
+
+```python
+def greet(name: str) -> str:
+    return f"Hello, {name}"
+```
+
+### Images
+
+Put the file in `public/articles/` and reference it:
+
+`![Alt text describing the image](/articles/my-image.png)`
+
+Alt text is not optional. It is what a screen reader announces, and this is
+a site about assistive technology.
+
+### Tables
+
+| Field   | Required | Notes                        |
+| ------- | -------- | ---------------------------- |
+| title   | yes      |                              |
+| date    | yes      | YYYY-MM-DD                   |
+| summary | yes      | One or two sentences         |
+| kind    | no       | Defaults to "Essay"          |
+| draft   | no       | Hides it while you work      |
+
+Wide tables scroll sideways on a phone rather than stretching the page.
