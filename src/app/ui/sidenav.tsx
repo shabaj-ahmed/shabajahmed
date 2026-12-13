@@ -1,26 +1,39 @@
+import Image from 'next/image';
+import Link from 'next/link';
 import NavLinks from './nav-links';
-import ProfilePicture from './profile-picture';
 import SocialLinks from './social-links';
+import { site } from '@/content/site';
 
-
-export default function SideNav() {
+/** Desktop sidebar. Fixed to the viewport, hidden below the md breakpoint. */
+export default function SideNav({ showArticles }: { showArticles: boolean }) {
   return (
-    <div className="flex h-full flex-col overflow-y-auto px-3 py-4 md:px-2">
-      <div
-      className="mb-2 flex items-center justify-center rounded-md bg-indigo-950 p-2 h-[12rem] md:h-[18rem]"
-      >
-          <ProfilePicture />
-      </div>
-      <div className="flex grow flex-row justify-between space-x-2 md:flex-col md:space-x-0 md:space-y-2">
-        <NavLinks />
-        <div className="hidden h-auto w-full grow rounded-md bg-gray-50 md:block">
-          <div className="flex flex-col items-center justify-center space-y-2">
-            <div className="hidden md:block">
-              <SocialLinks />
-            </div>
-          </div>
+    <aside className="fixed inset-y-0 left-0 z-30 hidden w-[17rem] flex-col border-r border-line bg-surface md:flex">
+      <div className="flex flex-col items-center gap-3 px-6 pt-10 pb-8">
+        <Link href="/" className="rounded-full">
+          <Image
+            src="/profile_picture.jpg"
+            alt={site.name}
+            width={144}
+            height={144}
+            priority
+            className="h-28 w-28 rounded-full object-cover ring-1 ring-line-strong"
+          />
+        </Link>
+        <div className="text-center">
+          <p className="text-[15px] leading-tight font-semibold text-ink">
+            {site.name}
+          </p>
+          <p className="mt-1 text-[13px] text-muted">{site.role}</p>
         </div>
       </div>
-    </div>
+
+      <nav className="flex flex-col gap-1 px-4">
+        <NavLinks showArticles={showArticles} />
+      </nav>
+
+      <div className="mt-auto border-t border-line px-4 py-5">
+        <SocialLinks size="sm" />
+      </div>
+    </aside>
   );
 }
