@@ -1,12 +1,12 @@
-import type { Metadata } from 'next';
-import PageShell from '../ui/page-shell';
-import PageHeader from '../ui/page-header';
-import SocialLinks from '../ui/social-links';
+import type { Metadata } from "next";
+import PageShell from "../ui/page-shell";
+import PageHeader from "../ui/page-header";
+import SocialLinks from "../ui/social-links";
 
 export const metadata: Metadata = {
-  title: 'Contact',
+  title: "Contact",
   description:
-    'Get in touch about assistive technology, health and wellbeing tools, wearables or socially assistive robotics.',
+    "Get in touch about assistive technology, health and wellbeing tools, wearables or socially assistive robotics.",
 };
 
 /**
@@ -34,10 +34,10 @@ export const metadata: Metadata = {
  */
 
 const fieldClass =
-  'w-full rounded-lg border border-line bg-raised px-3.5 py-2.5 text-[15px] text-ink ' +
-  'placeholder:text-faint transition focus:border-accent focus:outline-none';
+  "w-full rounded-lg border border-line bg-raised px-3.5 py-2.5 text-[15px] text-ink " +
+  "placeholder:text-faint transition focus:border-accent focus:outline-none";
 
-const labelClass = 'mb-1.5 block text-[13px] font-medium text-ink';
+const labelClass = "mb-1.5 block text-[13px] font-medium text-ink";
 
 export default function ContactPage() {
   return (
@@ -50,9 +50,6 @@ export default function ContactPage() {
       <form
         name="contact"
         method="POST"
-        // No trailing slash: the static export writes thank-you.html, not
-        // thank-you/index.html, so "/thank-you/" resolves to a directory that
-        // has no index and 404s after a successful submission.
         action="/thank-you"
         data-netlify="true"
         netlify-honeypot="bot-field"
@@ -64,7 +61,7 @@ export default function ContactPage() {
         {/* Spam trap. Hidden from people, irresistible to bots. */}
         <p className="hidden">
           <label>
-            Don&apos;t fill this out if you&apos;re human:{' '}
+            Don&apos;t fill this out if you&apos;re human:{" "}
             <input name="bot-field" />
           </label>
         </p>
@@ -133,9 +130,7 @@ export default function ContactPage() {
       </form>
 
       <div className="mt-12 border-t border-line pt-8">
-        <p className="text-[14px] text-muted">
-          You can also find me here:
-        </p>
+        <p className="text-[14px] text-muted">You can also find me here:</p>
         <div className="mt-3">
           <SocialLinks />
         </div>
