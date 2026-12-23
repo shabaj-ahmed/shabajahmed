@@ -50,7 +50,10 @@ export default function ContactPage() {
       <form
         name="contact"
         method="POST"
-        action="/thank-you/"
+        // No trailing slash: the static export writes thank-you.html, not
+        // thank-you/index.html, so "/thank-you/" resolves to a directory that
+        // has no index and 404s after a successful submission.
+        action="/thank-you"
         data-netlify="true"
         netlify-honeypot="bot-field"
         className="space-y-5"
